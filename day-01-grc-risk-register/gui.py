@@ -12,15 +12,15 @@ from risk_register import Risk, load, save
 
 DATA_FILE = "risks.json"
 LEVELS = {
-    "Critical": ("#ff2d55", "#ffe5ea"),
-    "High":     ("#ff7a00", "#fff0e0"),
-    "Medium":   ("#b8860b", "#fff7d6"),
-    "Low":      ("#0a9d58", "#e2f6ec"),
+    "Critical": ("#b42318", "#fde8e5"),
+    "High":     ("#b54708", "#fef0e0"),
+    "Medium":   ("#8a6d00", "#fff3bf"),
+    "Low":      ("#067647", "#dcfae6"),
 }
 
 CSS = """
-*{box-sizing:border-box} body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(135deg,#eef3ff,#e6fff7);color:#12233f;min-height:100vh}
-header{background:linear-gradient(90deg,#0b2340,#123a6d 55%,#0e7c86);color:#fff;padding:34px 40px;box-shadow:0 6px 24px rgba(11,35,64,.35)}
+*{box-sizing:border-box} body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(135deg,#eef2f7,#e8f4f4);color:#12233f;min-height:100vh}
+header{background:linear-gradient(90deg,#0a1f3a,#123a6d 60%,#0f766e);color:#fff;padding:34px 40px;box-shadow:0 6px 24px rgba(11,35,64,.35)}
 header h1{margin:0;font-size:34px;letter-spacing:.5px} header p{margin:6px 0 0;opacity:.88}
 main{max-width:1180px;margin:-26px auto 40px;padding:0 20px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:20px}
@@ -30,15 +30,15 @@ main{max-width:1180px;margin:-26px auto 40px;padding:0 20px}
 h3{margin-top:0;color:#0b2340}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
 input,select{width:100%;padding:12px;border:1.5px solid #cfd9e6;border-radius:10px;font-size:14px;background:#fbfdff}
-input:focus,select:focus{outline:none;border-color:#0e7c86;box-shadow:0 0 0 3px rgba(14,124,134,.18)}
+input:focus,select:focus{outline:none;border-color:#0f766e;box-shadow:0 0 0 3px rgba(15,118,110,.18)}
 label{font-size:13px;font-weight:700;color:#40536e}
-button{background:linear-gradient(90deg,#0e7c86,#12b5a5);color:#fff;border:0;padding:13px 28px;border-radius:11px;cursor:pointer;font-size:15px;font-weight:700;box-shadow:0 6px 16px rgba(14,124,134,.35)}
-button:hover{filter:brightness(1.08)} .del{background:#ffe5ea;color:#c9184a;box-shadow:none;padding:7px 13px;font-size:13px}
+button{background:linear-gradient(90deg,#0f766e,#14b8a6);color:#fff;border:0;padding:13px 28px;border-radius:11px;cursor:pointer;font-size:15px;font-weight:700;box-shadow:0 6px 16px rgba(15,118,110,.32)}
+button:hover{filter:brightness(1.08)} .del{background:#fde8e5;color:#b42318;box-shadow:none;padding:7px 13px;font-size:13px}
 .toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select{width:auto;flex:1;min-width:180px}
 a.btn{background:#0b2340;color:#fff;text-decoration:none;padding:12px 20px;border-radius:11px;font-weight:700}
 table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:12px}
 th{background:#0b2340;color:#fff;padding:13px;text-align:left;font-size:13px;letter-spacing:.4px}
-td{padding:12px 13px;border-bottom:1px solid #e7edf4;font-size:14px} tr:hover td{background:#f2f8ff}
+td{padding:12px 13px;border-bottom:1px solid #e7edf4;font-size:14px} tr:hover td{background:#eef6f6}
 .badge{padding:5px 12px;border-radius:999px;font-weight:800;font-size:12px}
 .score{font-size:17px;font-weight:900;color:#0b2340}
 footer{text-align:center;color:#6b7b90;padding:10px 0 30px;font-size:13px}
