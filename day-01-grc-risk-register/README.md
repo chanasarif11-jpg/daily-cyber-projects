@@ -14,6 +14,14 @@ python3 risk_register.py summary
 python3 risk_register.py export risks.csv
 ```
 
+## GUI (web interface)
+
+```bash
+python3 gui.py
+```
+
+Then open **http://127.0.0.1:8000** in your browser. Add risks with the form, see them sorted by score with colour-coded levels (Critical / High / Medium / Low), and a live summary. No extra libraries needed.
+
 ## Risk levels
 
 | Score | Level |
