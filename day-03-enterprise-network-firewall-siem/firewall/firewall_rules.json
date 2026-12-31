@@ -1,0 +1,17 @@
+{"rules": [
+ {"id":1,"name":"SOC-SIEM-COLLECT","src_zone":"ANY","dst_zone":"SOC","protocol":"UDP","dst_port":514,"action":"allow","description":"All devices send syslog to Wazuh manager in SOC"},
+ {"id":2,"name":"MGMT-ADMIN","src_zone":"MANAGEMENT","dst_zone":"ANY","protocol":"TCP","dst_port":22,"action":"allow","description":"Admins manage devices from management VLAN only"},
+ {"id":3,"name":"INTERNET-TO-DMZ-WEB","src_zone":"INTERNET","dst_zone":"DMZ","protocol":"TCP","dst_port":443,"action":"allow","description":"Public HTTPS to DMZ web server only"},
+ {"id":4,"name":"INTERNET-TO-DMZ-HTTP-REDIRECT","src_zone":"INTERNET","dst_zone":"DMZ","protocol":"TCP","dst_port":80,"action":"allow","description":"HTTP redirect to HTTPS"},
+ {"id":5,"name":"DMZ-TO-APP","src_zone":"DMZ","dst_zone":"SERVERS","protocol":"TCP","dst_port":8443,"action":"allow","description":"DMZ web tier to app tier API only, never direct DB"},
+ {"id":6,"name":"FINANCE-TO-DB","src_zone":"LAN-FINANCE","dst_zone":"SERVERS","protocol":"TCP","dst_port":5432,"action":"allow","description":"Finance app access to database server"},
+ {"id":7,"name":"LAN-TO-SERVERS-HTTPS","src_zone":"LAN-IT","dst_zone":"SERVERS","protocol":"TCP","dst_port":443,"action":"allow","description":"IT to internal servers"},
+ {"id":8,"name":"SALES-TO-INTRANET","src_zone":"LAN-SALES","dst_zone":"SERVERS","protocol":"TCP","dst_port":443,"action":"allow","description":"Sales to intranet"},
+ {"id":9,"name":"HR-TO-INTRANET","src_zone":"LAN-HR","dst_zone":"SERVERS","protocol":"TCP","dst_port":443,"action":"allow","description":"HR to intranet/HR portal"},
+ {"id":10,"name":"LAN-DNS","src_zone":"ANY","dst_zone":"INTERNET","protocol":"UDP","dst_port":53,"action":"allow","description":"DNS resolution"},
+ {"id":11,"name":"GUEST-INTERNET-ONLY","src_zone":"GUEST-WIFI","dst_zone":"INTERNET","protocol":"TCP","dst_port":443,"action":"allow","description":"Guests get internet only"},
+ {"id":12,"name":"LAN-INTERNET-HTTPS","src_zone":"LAN-SALES","dst_zone":"INTERNET","protocol":"TCP","dst_port":443,"action":"allow","description":"Sales browsing via proxy policy"},
+ {"id":13,"name":"DENY-DMZ-TO-LAN","src_zone":"DMZ","dst_zone":"ANY","protocol":"ANY","dst_port":"ANY","action":"deny","description":"DMZ must never initiate into LAN/Servers except rule 5"},
+ {"id":14,"name":"DENY-GUEST-TO-INTERNAL","src_zone":"GUEST-WIFI","dst_zone":"ANY","protocol":"ANY","dst_port":"ANY","action":"deny","description":"Guest WiFi isolated from all internal zones"},
+ {"id":15,"name":"DENY-INTERNET-INBOUND","src_zone":"INTERNET","dst_zone":"ANY","protocol":"ANY","dst_port":"ANY","action":"deny","description":"No unsolicited inbound except DMZ web rules above"}
+]}

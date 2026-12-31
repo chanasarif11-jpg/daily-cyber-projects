@@ -1,0 +1,43 @@
+<!-- Nexora Technologies - custom Wazuh rules for ASA firewall events.
+     Copy to /var/ossec/etc/rules/local_rules.xml on the Wazuh manager. -->
+<group name="nexora,firewall,">
+  <rule id="100100" level="3">
+    <decoded_as>asa</decoded_as>
+    <description>Nexora ASA firewall event</description>
+  </rule>
+  <rule id="100101" level="10" frequency="5" timeframe="120">
+    <if_matched_sid>100100</if_matched_sid>
+    <match>DENY</match>
+    <same_source_ip />
+    <description>Possible port scan: repeated denied connections from $(srcip)</description>
+    <mitre><id>T1046</id></mitre>
+    <group>recon,</group>
+  </rule>
+  <rule id="100102" level="12" frequency="5" timeframe="300">
+    <if_matched_sid>100100</if_matched_sid>
+    <match>DENY</match>
+    <dstport>22|3389</dstport>
+    <same_source_ip />
+    <description>Brute-force attempt on SSH/RDP from $(srcip)</description>
+    <mitre><id>T1110</id></mitre>
+    <group>authentication_failures,</group>
+  </rule>
+  <rule id="100103" level="12">
+    <if_sid>100100</if_sid>
+    <match>DENY.*(DMZ|GUEST-WIFI).*LAN</match>
+    <description>Untrusted zone attempted internal LAN access (segmentation breach attempt)</description>
+    <mitre><id>T1021</id></mitre>
+  </rule>
+  <rule id="100104" level="13">
+    <if_sid>100100</if_sid>
+    <match>DENY.*MANAGEMENT.*:(22|443|161)</match>
+    <description>Unauthorised management-plane access attempt</description>
+    <mitre><id>T1078</id></mitre>
+  </rule>
+  <rule id="100105" level="14">
+    <if_sid>100100</if_sid>
+    <match>ALLOW.*DMZ.*:(3306|5432|1433)</match>
+    <description>DMZ allowed directly to database - firewall rule review required</description>
+    <mitre><id>T1190</id></mitre>
+  </rule>
+</group>
