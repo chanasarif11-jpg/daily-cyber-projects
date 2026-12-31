@@ -42,6 +42,10 @@ flowchart TB
 | SOC (Wazuh) | 80 | 10.10.80.0/24 | Critical |
 | Management | 99 | 10.10.99.0/24 | Critical |
 
+## Packet Tracer file
+
+**`nexora-enterprise-network.pkt`** — open this directly in Cisco Packet Tracer. It contains all 16 devices (Internet cloud, ASA firewall, core + 2 access switches, DMZ web, app/DB servers, Wazuh manager, department PCs, guest AP/laptop), 14 cables, IOS/ASA configs and IP addressing.
+
 ## What's inside
 
 - `docs/packet-tracer-build-guide.md` — step-by-step Packet Tracer topology, devices, cabling, addressing and verification tests
